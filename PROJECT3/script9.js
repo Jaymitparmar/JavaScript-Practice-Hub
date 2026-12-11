@@ -1,4 +1,3 @@
-
 let students = [
     {
         id: 101,
