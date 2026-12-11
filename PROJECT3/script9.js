@@ -44,83 +44,65 @@ let students = [
 
 function addStudent(student) {
 
-    let found = false;
+    for (let s of students) {
 
-    for (let i = 0; i < students.length; i++) {
-
-        if (students[i].id == student.id) {
-            found = true;
+        if (s.id == student.id) {
+            document.write("Duplicate Student ID!<br>");
+            return;
         }
     }
 
-    if (found == true) {
-        document.write("Duplicate Student ID!<br>");
-    }
-    else {
-        students.push(student);
-        document.write("Student Added Successfully!<br>");
-    }
+    students.push(student);
+    document.write("Student Added Successfully!<br>");
 }
 
 
 function updateStudent(id, name, course, marks) {
 
-    let found = false;
+    for (let s of students) {
 
-    for (let i = 0; i < students.length; i++) {
+        if (s.id == id) {
 
-        if (students[i].id == id) {
+            s.name = name;
+            s.course = course;
+            s.marks = marks;
 
-            students[i].name = name;
-            students[i].course = course;
-            students[i].marks = marks;
-
-            found = true;
+            document.write("Student Updated Successfully!<br>");
+            return;
         }
     }
 
-    if (found == true) {
-        document.write("Student Updated Successfully!<br>");
-    }
-    else {
-        document.write("Student Not Found!<br>");
-    }
+    document.write("Student Not Found!<br>");
 }
 
 
 function deleteStudent(id) {
-
-    let found = false;
 
     for (let i = 0; i < students.length; i++) {
 
         if (students[i].id == id) {
 
             students.splice(i, 1);
-            found = true;
-            break;
+            document.write("Student Deleted Successfully!<br>");
+            return;
         }
     }
 
-    if (found == true) {
-        document.write("Student Deleted Successfully!<br>");
-    }
-    else {
-        document.write("Student Not Found!<br>");
-    }
+    document.write("Student Not Found!<br>");
 }
+
 
 function displayStudents() {
 
     document.write("<h3>All Students</h3>");
 
-    for (let i = 0; i < students.length; i++) {
+    for (let s of students) {
 
-        document.write("ID: " + students[i].id + "<br>");
-        document.write("Name: " + students[i].name + "<br>");
-        document.write("Age: " + students[i].age + "<br>");
-        document.write("Course: " + students[i].course + "<br>");
-        document.write("Marks: " + students[i].marks + "<br>");
+        document.write("ID: " + s.id + "<br>");
+        document.write("Name: " + s.name + "<br>");
+        document.write("Age: " + s.age + "<br>");
+        document.write("Course: " + s.course + "<br>");
+        document.write("Marks: " + s.marks + "<br>");
         document.write("<hr>");
     }
 }
@@ -128,51 +110,44 @@ function displayStudents() {
 
 function displayStudentDetails(id) {
 
-    let found = false;
+    for (let s of students) {
 
-    for (let i = 0; i < students.length; i++) {
-
-        if (students[i].id == id) {
-
-            found = true;
+        if (s.id == id) {
 
             document.write("<h3>Student Object Details</h3>");
 
-            document.write("ID: " + students[i].id + "<br>");
-            document.write("Name: " + students[i].name + "<br>");
-            document.write("Age: " + students[i].age + "<br>");
-            document.write("Course: " + students[i].course + "<br>");
-            document.write("Marks: " + students[i].marks + "<br>");
+            document.write("ID: " + s.id + "<br>");
+            document.write("Name: " + s.name + "<br>");
+            document.write("Age: " + s.age + "<br>");
+            document.write("Course: " + s.course + "<br>");
+            document.write("Marks: " + s.marks + "<br>");
+
+            return;
         }
     }
 
-    if (found == false) {
-        document.write("Student Not Found!<br>");
-    }
+    document.write("Student Not Found!<br>");
 }
+
 
 function checkResult(id) {
 
-    let found = false;
+    for (let s of students) {
 
-    for (let i = 0; i < students.length; i++) {
+        if (s.id == id) {
 
-        if (students[i].id == id) {
-
-            found = true;
-
-            if (students[i].marks >= 35) {
+            if (s.marks >= 35) {
                 document.write("Result: Pass<br>");
             }
             else {
                 document.write("Result: Fail<br>");
             }
+
+            return;
         }
     }
 
-    if (found == false) {
-        document.write("Student Not Found!<br>");
-    }
+    document.write("Student Not Found!<br>");
 }
 
 
@@ -185,10 +160,10 @@ function findTopper() {
 
     let topper = students[0];
 
-    for (let i = 1; i < students.length; i++) {
+    for (let s of students) {
 
-        if (students[i].marks > topper.marks) {
-            topper = students[i];
+        if (s.marks > topper.marks) {
+            topper = s;
         }
     }
 
@@ -200,20 +175,16 @@ function findTopper() {
 
 function showStudentDetails(id) {
 
-    let found = false;
+    for (let s of students) {
 
-    for (let i = 0; i < students.length; i++) {
+        if (s.id == id) {
 
-        if (students[i].id == id) {
-
-            students[i].displayDetails();
-            found = true;
+            s.displayDetails();
+            return;
         }
     }
 
-    if (found == false) {
-        document.write("Student Not Found!<br>");
-    }
+    document.write("Student Not Found!<br>");
 }
 
 
